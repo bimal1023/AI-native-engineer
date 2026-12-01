@@ -78,6 +78,24 @@ Two failure modes deserve naming. **Cross-tenant cache leakage**: an exact-match
 - [Google SRE: Handling overload](https://sre.google/sre-book/handling-overload/) — graceful degradation and fair sharing under a hard ceiling
 - [Anthropic: rate limits](https://docs.claude.com/en/api/rate-limits) — what the per-org ceiling actually looks like
 
+### 6.7 What production telemetry says
+
+Your own traces beat any industry report, but a cross-industry baseline is useful for one specific thing: knowing whether your numbers are normal. The most detailed public set comes from Datadog's LLM observability telemetry across its customer base, and five findings are worth designing around.
+
+**Rate limits are the most common failure, not timeouts or bad output.** In the February 2026 sample, 5% of LLM call spans returned an error and about 60% of those were HTTP 429s; a month later errors were down to 2% of spans with rate limits still around a third of them. The named causes are the ones you can control: retry storms, and runaway agent loops fanning out tool calls. That makes the fixes from [§6.2](#62-api-layer-architecture-gateways-streaming-fallbacks) and [§4.5](../04-agents-and-tool-use/README.md#45-reliability-budgets-retries-human-in-the-loop) — backoff *with jitter*, circuit breakers, queues and backpressure, hard step budgets — reliability engineering rather than polish.
+
+**Prompt caching is mostly left on the table.** Only about 28% of call spans show any cached-read tokens, and system prompts account for roughly 69% of all input tokens. Those two facts together are the cheapest money in the stack: a large, stable prefix that *should* cache, usually failing to because dynamic content sits too early in the prompt. Prompt layout is a cost decision ([§2.4](../02-prompting-and-context-engineering/README.md#24-context-engineering-assembly-compaction-and-caching)).
+
+**Context quality is the constraint, not window size.** Tokens per request more than doubled year over year, and quadrupled for heavy users, while most teams never approach their model's limit. Bigger windows didn't remove the need to curate what goes in them ([§3.6](../03-retrieval-and-rag/README.md#36-retrieval-for-agents-search-as-a-tool)).
+
+**Multi-model is the normal state.** More than 70% of organizations run three or more models, and teams adopt new ones quickly while retiring old ones slowly — accumulating a quiet form of tech debt where nobody can say which model serves which path. A gateway and a standing eval suite are what keep that manageable.
+
+**Most "agents" are still one call deep.** Around 59% of agentic application requests made a single service call, and fewer than a fifth made three or more. Useful perspective when a design conversation drifts toward multi-agent architectures: the production norm is much simpler than the discourse ([§4.2](../04-agents-and-tool-use/README.md#42-agent-architectures-workflows-vs-agents)).
+
+Read it with the caveats the report states about itself: one vendor's customer base, skewed toward heavier cloud adopters, with the dataset described as "a large but imperfect sample". The page carries no publication date and describes its own size inconsistently, so treat the figures as directional and date them when you quote them. Then go check the same five things in your own traces, where the numbers are facts rather than indications.
+
+- [Datadog: State of AI Engineering](https://www.datadoghq.com/state-of-ai-engineering/) — the source of the figures above, from early-2026 telemetry
+
 ---
 
 ## Tools & Frameworks Used in Industry
@@ -141,6 +159,7 @@ Requirements:
 - [ ] 6.4 Fine-tuning vs. RAG vs. prompting
 - [ ] 6.5 Reliability and operations
 - [ ] 6.6 Multi-tenancy: isolation, quotas, and cost attribution
+- [ ] 6.7 What production telemetry says
 - [ ] **Project:** self-hosted model behind a gateway, load-tested
 
 ---
