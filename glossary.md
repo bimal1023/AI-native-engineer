@@ -58,6 +58,8 @@
 
 **Chain of thought (CoT)** — prompting the model to reason step by step before answering. Redundant or harmful with reasoning models, which already do this internally.
 
+**Instruction hierarchy** — the trained precedence among system, developer, user and tool/retrieved content. Explains why placement changes behaviour, and why it's a prior rather than a security boundary. [§2.6](02-prompting-and-context-engineering/README.md#26-instruction-hierarchy-and-trust-levels)
+
 **Structured output** — constraining generation to a schema, via tool calling or constrained decoding. Always validate on receipt and have a retry path.
 
 **Constrained decoding** — masking the sampler so only grammar-valid tokens can be emitted. The strongest structured-output guarantee.

@@ -61,6 +61,7 @@ Fork the repo and tick these off as you go. A box is "done" when you can explain
 - [ ] Structured output and schema enforcement
 - [ ] Context engineering: assembly, compaction, and caching
 - [ ] Prompt versioning, testing, and optimization
+- [ ] Instruction hierarchy and trust levels
 - [ ] **Project:** structured extraction pipeline
 
 ### 03 · Retrieval & RAG
