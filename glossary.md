@@ -114,6 +114,8 @@
 
 **MCP (Model Context Protocol)** — an open standard for connecting models to tools and data. Solves *how* things connect, not *what* to connect.
 
+**Differential verification** — running an old and a new implementation against the same inputs and treating output diffs as the bug list. Makes an unreviewable rewrite measurable; verifies sameness only. [§7.2](07-emerging-topics/README.md#72-agentic-coding-and-swe-agents)
+
 **Trajectory** — the full sequence of steps an agent took. Evaluate this, not just the final answer.
 
 **Idempotency key** — makes a retried mutating call safe. Without it, retries send the email twice.
