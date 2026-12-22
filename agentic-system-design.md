@@ -718,7 +718,7 @@ What interviewers tend to write down, whether or not the rubric is formal:
 2. **Log the misses** in `notes/interviews.md`, tagged by rubric dimension. After three cases the pattern in your gaps will be obvious.
 3. **Redo your worst case** a week later without looking.
 4. **Build the riskiest component of two cases** — the policy engine from Case 1, the quarantined reader from Case 4. Having built it is what makes follow-up answers sound like experience rather than reading.
-5. **Pair this with [roadmap Path F](roadmap.md#path-f--interview-prep)** for the fundamentals questions that come in the same loop.
+5. **Pair this with [interview-questions.md](interview-questions.md)** for the rapid-fire conceptual round that usually comes first in the same loop, and [roadmap Path F](roadmap.md#path-f--interview-prep) for what to study behind it.
 
 ## Further Reading
 
